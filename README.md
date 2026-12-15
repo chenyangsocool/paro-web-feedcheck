@@ -1,8 +1,23 @@
 # FeedCheck • Offline CSV rule comparison
 
-Before changing an import rule, find out which historical files would start failing and which would now pass.
+Two files pass before the rule change. Two pass afterwards. **Which files switched?** FeedCheck compares both rule sets on the same CSV files so you can review each decision before changing a recurring import.
 
 [Download FeedCheck 0.1 for desktop browsers](https://github.com/chenyangsocool/paro-web-feedcheck/releases/download/v0.1.0/feedcheck-0.1.zip)
+
+## Try the built-in example
+
+A supplier starts shipping fractional quantities. You allow decimal units and make the region mandatory. Here’s what happens to four weekly files.
+
+| File | Units | Region | Current | Proposed |
+| --- | --- | --- | --- | --- |
+| Week 1 | 12 | US | Pass | Pass |
+| Week 2 | 8 | blank | Pass | **Reject** |
+| Week 3 | 4.75 | GB | Reject | **Pass** |
+| Week 4 | N/A | CA | Reject | Reject |
+
+If you only intended to allow fractional units, remove `region=required` from **Proposed rules** and run the comparison again. Week 2 should now pass. No customer data is needed.
+
+## Run locally
 
 1. Unzip the download and open FeedCheck/index.html in Chrome. Keep all four files together. No installation, account or server is needed.
 2. Inspect the four synthetic files. Week 2 fails the new region requirement. Week 3 now passes because decimal units are allowed.
@@ -14,5 +29,7 @@ The app processes files locally. It supports comma-separated UTF-8 CSV with head
 ## Team pilot
 
 This preview is free for internal evaluation. We are exploring a US$49 per team per month edition for teams managing multiple recurring feeds. No payment or subscription starts here.
+
+If you tried the example, tell us how often your rules change and what you use to check them today. If you received an invitation, you can reply directly.
 
 [Request a team pilot](https://github.com/chenyangsocool/paro-web-feedcheck/issues/new?title=Team%20pilot) or [report a problem](https://github.com/chenyangsocool/paro-web-feedcheck/issues/new). Issues are public. Share only synthetic examples, never customer files, reports, credentials, payment details or personal contact information.
