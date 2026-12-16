@@ -2,7 +2,9 @@
 
 Two files pass before the rule change. Two pass afterwards. **Which files switched?** FeedCheck compares both rule sets on the same CSV files so you can review each decision before changing a recurring import.
 
-[Download FeedCheck 0.1 for desktop browsers](https://github.com/chenyangsocool/paro-web-feedcheck/releases/download/v0.1.0/feedcheck-0.1.zip)
+[Download the single HTML file](https://github.com/chenyangsocool/paro-web-feedcheck/releases/download/v0.1.0/feedcheck-0.1.html) and open it in desktop Chrome. No extraction or installation is needed.
+
+[Alternative ZIP package](https://github.com/chenyangsocool/paro-web-feedcheck/releases/download/v0.1.0/feedcheck-0.1.zip)
 
 ## Try the built-in example
 
@@ -19,7 +21,7 @@ If you only intended to allow fractional units, remove `region=required` from **
 
 ## Run locally
 
-1. Unzip the download and open FeedCheck/index.html in Chrome. Keep all four files together. No installation, account or server is needed.
+1. Open the downloaded HTML file. If you chose the ZIP, extract all four files together and open FeedCheck/index.html. No account or server is needed.
 2. Inspect the four synthetic files. Week 2 fails the new region requirement. Week 3 now passes because decimal units are allowed.
 3. Pick redacted CSV files. Write one rule per line, for example `sku=required` and `units=integer`. Try `units=decimal` in the proposed rules, then run the comparison. Check changed decisions against known outcomes before using them.
 4. Save your rules for the next batch. The JSON report includes filenames, rule definitions, issue locations and, where available, file fingerprints. Review before sharing.
