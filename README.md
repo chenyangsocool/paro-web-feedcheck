@@ -28,6 +28,10 @@ If you only intended to allow fractional units, remove `region=required` from **
 
 The app processes files locally. It supports comma-separated UTF-8 CSV with headers, up to 20 files per batch, 2 MiB each and 10 MiB total. Each file can have up to 50,000 records and 256 columns. A file exceeding 5,000 issues per rule set is marked unchecked. Review unchecked files separately.
 
+## Compare with your current workflow
+
+[Get the optional catalogue trial](https://github.com/chenyangsocool/paro-web-feedcheck/releases/download/v0.1.0/catalog-trial.zip). Extract the ZIP, select the five fictional CSVs and use **Load saved rules** to open `rules.json`. Compare the time and decisions with your usual checks. The included guide explains how to score the results, including a malformed file.
+
 ## Team pilot
 
 This preview is free for internal evaluation. We are exploring a US$49 per team per month edition for teams managing multiple recurring feeds. No payment or subscription starts here.
